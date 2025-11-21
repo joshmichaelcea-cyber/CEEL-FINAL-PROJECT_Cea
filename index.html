@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Josh Micheal Cea - Portfolio (Animated)</title>
+  <style>
+    :root{
+      --accent:#ffea00;
+      --bg:#fff;
+      --text:#111;
+      --muted:#666;
+      --container-w:1100px;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family: "Istok Web", Arial, sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+    .container{max-width:var(--container-w);margin:0 auto;padding:0 24px}
+
+    /* NAV */
+    header.site-nav{position:fixed;top:18px;left:0;width:100%;z-index:60;display:flex;justify-content:center;pointer-events:none}
+    .nav-inner{width:100%;max-width:var(--container-w);display:flex;align-items:center;justify-content:flex-end;pointer-events:auto;padding:6px 24px;background:transparent}
+    .nav-list{list-style:none;display:flex;gap:28px}
+    .nav-list a{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--text);font-weight:700;letter-spacing:0.4px;font-size:15px;transition:transform .25s,box-shadow .25s}
+    .nav-list a:focus,.nav-list a:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+
+    /* HERO */
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:110px;padding-bottom:70px;min-height:560px}
+    .hero-left{flex:1;max-width:700px}
+    .hero-small{font-family:"Playfair Display",serif;font-size:48px;font-weight:400;margin-bottom:10px;opacity:0;transform:translateY(12px);transition:all .8s ease}
+    .hero-title{font-family:"Playfair Display",serif;font-size:78px;font-weight:700;line-height:1.05;margin-bottom:18px;overflow:hidden}
+    /* hero text reveal */
+    .hero-title .reveal{display:inline-block;transform:translateY(100%);opacity:0;animation:reveal 1s ease forwards;animation-delay:.25s}
+    @keyframes reveal{to{transform:translateY(0);opacity:1}}
+    .hero-sub{font-family:"Istok Web",sans-serif;font-size:22px;color:var(--muted);opacity:0;transform:translateY(12px);transition:all .8s ease .2s}
+
+    .hero-right{position:relative;width:360px;height:460px;display:flex;align-items:center;justify-content:center}
+    .hero-right .back-blob{position:absolute;width:120%;height:120%;background:linear-gradient(135deg,var(--accent),#ffd94d);border-radius:40%/50%;filter:blur(18px);z-index:1;transform:translateY(0);transition:transform .2s linear}
+    .profile-img{width:320px;height:420px;object-fit:cover;border-radius:50%/40%;z-index:2;box-shadow:0 30px 60px rgba(0,0,0,0.25);transform:translateY(0);transition:transform .6s cubic-bezier(.22,.8,.2,1)}
+    .hero-right:hover .profile-img{transform:translateY(-8px) scale(1.02)}
+
+    /* scroll arrow */
+    .scroll-down{background:transparent;border:none;font-size:32px;cursor:pointer;display:block;margin:0 auto;margin-top:-20px;animation:bounce 1.6s infinite;opacity:.9}
+    @keyframes bounce{0%{transform:translateY(0)}50%{transform:translateY(10px)}100%{transform:translateY(0)}}
+
+    /* ABOUT */
+    .about{padding:60px 24px 120px}
+    .about-title{font-family:"Istok Web",sans-serif;font-size:48px;font-weight:800;text-align:center;margin-top:70px;letter-spacing:0}
+    .about-grid{margin-top:40px;display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+    .about-card{background:linear-gradient(180deg,rgba(0,0,0,0.03),transparent);padding:18px;border-radius:14px;box-shadow:0 12px 30px rgba(2,6,23,0.06);margin-top:-100px;transform:translateY(40px);opacity:0;transition:all .9s cubic-bezier(.2,.9,.2,1)}
+    .about-photo{width:100%;height:auto;border-radius:10px;object-fit:cover;display:block}
+    .about-text{font-size:15.5px;line-height:1.7;color:var(--text);opacity:0;transform:translateY(20px);transition:all .9s ease}
+    .cta-row{margin-top:18px}
+    .btn-resume{      transition: transform .25s, box-shadow .25s;display:inline-block;background:var(--accent);padding:10px 18px;border-radius:8px;color:#000;font-weight:700;text-decoration:none;position:relative;overflow:hidden}
+    .about-btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #ffea00;
+      padding: 12px 24px;
+      color: #000;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .about-btn:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+.btn-resume:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+    /* ripple */
+    .btn-resume .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(0,0,0,0.08);animation:ripple .6s linear;pointer-events:none}
+    @keyframes ripple{to{transform:scale(4);opacity:0}}
+
+    /* SKILLS */
+    .skills{padding:100px 0 100px}
+    .skills-title{text-align:center;font-size:48px;font-weight:800;margin-bottom:40px}
+    .skills-circles{display:flex;justify-content:center;gap:60px;margin-bottom:30px;flex-wrap:wrap}
+    .skill-item{text-align:center;position:relative}
+    .circle{width:150px;height:150px;border-radius:50%;position:relative;--percent:0;background:conic-gradient(var(--accent) calc(var(--percent) * 1%), #eee 0);display:flex;align-items:center;justify-content:center}
+    .circle::before{content:"";width:110px;height:110px;background:var(--bg);border-radius:50%;position:absolute}
+    .percent-label{position:absolute;top:52px;left:0;right:0;font-size:28px;font-weight:800}
+    .skill-icon{width:70px;margin-top:15px;display:block;margin-left:auto;margin-right:auto}
+    .skills-box{background:#000;color:#fff;padding:22px;border-radius:14px;width:85%;margin:0 auto;font-size:15px;line-height:1.6;margin-top:30px}
+
+    /* PROJECTS */
+    .projects{padding:120px 0 120px}
+    .projects-title{text-align:center;font-size:48px;font-weight:800;margin-bottom:60px}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;justify-items:center}
+    .project-card{text-decoration:none;color:#000;text-align:center;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s}
+    .project-card img{width:260px;height:350px;border-radius:12px;object-fit:cover;box-shadow:0 15px 30px rgba(0,0,0,0.15);transition:transform .45s,filter .45s}
+    .project-card:hover img{transform:translateY(-10px) scale(1.03) rotate(-1deg);filter:contrast(1.05)}
+    .project-card h3{margin-top:15px;font-size:22px;font-weight:700}
+
+    /* CONTACT */
+    .contact-section{padding:120px 0}
+    .contact-container{display:flex;justify-content:space-between;align-items:flex-start;gap:60px;max-width:1100px;margin:auto;padding:0 24px}
+    .contact-left{width:45%}
+    .contact-title{font-size:48px;font-weight:800;margin-bottom:10px}
+    .contact-sub{font-size:18px;color:#444;margin-bottom:28px}
+    .contact-socials{display:flex;gap:18px;margin-top:10px}
+    .icon{width:40px;height:40px;cursor:pointer;transition:transform .2s}
+    .icon:hover{transform:scale(1.1)}
+    .contact-form{width:50%;background:#000;padding:28px;border-radius:14px}
+    .contact-form input,.contact-form textarea{width:100%;padding:12px 16px;margin-bottom:18px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+    .send-btn{width:30%;padding:12px;border:none;background:var(--accent);color:#000;font-size:16px;font-weight:700;border-radius:8px;cursor:pointer;position:relative;overflow:hidden}
+
+    /* FOOTER */
+    footer{padding:40px 0;text-align:center;color:var(--muted)}
+
+    /* REVEAL UTIL */
+    .reveal-on-scroll{opacity:0;transform:translateY(18px);transition:all .9s cubic-bezier(.2,.9,.2,1)}
+    .reveal-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+    /* STAGGER container */
+    .stagger>*{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.2,.9,.2,1)}
+    .stagger.visible>*{opacity:1;transform:translateY(0)}
+    .stagger.visible>*:nth-child(1){transition-delay:.08s}
+    .stagger.visible>*:nth-child(2){transition-delay:.16s}
+    .stagger.visible>*:nth-child(3){transition-delay:.24s}
+    .stagger.visible>*:nth-child(4){transition-delay:.32s}
+
+    /* RESPONSIVE */
+    @media (max-width:1000px){
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-right{display:none}
+      .about-grid{grid-template-columns:1fr}
+      .contact-container{flex-direction:column}
+      .contact-form{width:100%}
+    }
+    @media (max-width:700px){.projects-grid{grid-template-columns:1fr}.hero-title{font-size:38px}.hero-small{font-size:26px}}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&family=Playfair+Display:wght@400;700;900&family=Lisu+Bosa:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-nav">
+    <nav class="nav-inner container" aria-label="Main Navigation">
+      <ul class="nav-list">
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-left">
+        <h3 class="hero-small reveal-on-scroll">Hi, I’m</h3>
+        <h1 class="hero-title" aria-hidden="false">
+          <span class="reveal">Josh</span> <span class="reveal" style="animation-delay:.35s">Micheal</span> <span class="reveal" style="animation-delay:.55s">Cea</span>
+        </h1>
+        <p class="hero-sub reveal-on-scroll">UI/UX · Web Designer</p>
+        <div style="margin-top:22px" class="stagger">
+        <a href="RESUME.png" 
+        target="_blank" 
+        class="btn-resume" 
+        id="downloadResume">
+        View Resume
+        </a>
+            <!-- ripple placeholder -->
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="back-blob"></div>
+        <img src="./AKOOO.png" alt="Josh profile" class="profile-img">
+      </div>
+    </section>
+
+    <button class="scroll-down" aria-label="Scroll to about">↓</button>
+
+    <section id="about" class="about container">
+      <h2 class="about-title reveal-on-scroll">ABOUT ME</h2>
+      <div class="about-grid">
+        <div class="about-card reveal-on-scroll">
+          <img src="./HAHHAHHAHA.jpg" alt="About photo" class="about-photo">
+        </div>
+        <div class="about-text reveal-on-scroll">
+          <p>Hi! I’m Josh Micheal Cea, a 20-year-old student currently pursuing Bachelor of Science in Information Technology (BSIT) at City College of Calamba. I have a passion for technology and enjoy learning about new trends in the IT world.</p>
+          <p>I am eager to apply my skills in programming, web development, and other IT-related fields to real-world projects. I’m always curious, motivated, and excited to grow as a professional in the tech industry.</p>
+          <p>When I'm not coding or studying, I enjoy exploring new technologies, working on personal projects, and learning new skills to improve myself.</p>
+          <a href="https://drive.google.com/file/d/1uCLeylfV8idylx3d93-uye9yitYcC5FS/view?usp=drive_link" class="about-btn">Watch Me</a>
+        </div>
+        
+      </div>
+    </section>
+
+    <section id="skills" class="skills container">
+      <h2 class="skills-title reveal-on-scroll">SOFT SKILLS &amp; TECHNICAL</h2>
+      <div class="skills-circles stagger">
+        <div class="skill-item">
+          <div class="circle" data-percent="90" style="--percent:0"></div>
+          <p class="percent-label">90%</p>
+          <img src="canva.png" class="skill-icon" alt="Canva icon">
+        </div>
+        <div class="skill-item">
+          <div class="circle" data-percent="60" style="--percent:0"></div>
+          <p class="percent-label">60%</p>
+          <img src="ps.png" class="skill-icon" alt="Photoshop icon">
+        </div>
+        <div class="skill-item">
+          <div class="circle" data-percent="75" style="--percent:0"></div>
+          <p class="percent-label">75%</p>
+          <img src="figma.png" class="skill-icon" alt="Figma icon">
+        </div>
+        <div class="skill-item">
+          <div class="circle" data-percent="80" style="--percent:0"></div>
+          <p class="percent-label">80%</p>
+          <img src="cvs.png" class="skill-icon" alt="CVS icon">
+        </div>
+      </div>
+
+      <p class="skill-label" style="text-align:center;font-weight:700;margin-top:8px">Design &amp; Layouts</p>
+      <div class="skills-box reveal-on-scroll">
+        <h3>My Skills Overview</h3>
+        <p>I continuously work on improving both my soft skills and technical abilities. These tools help me bring ideas to life—whether it’s designing graphics, creating interfaces, or writing clean and efficient code. Here’s a quick look at the skills I confidently use in my projects.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="projects container">
+      <h2 class="projects-title reveal-on-scroll">LATEST PROJECT</h2>
+      <div class="projects-grid stagger">
+        <a href="https://drive.google.com/file/d/12mM91XXi9kD8NJcAY9diiB1m5l3Aawm8/view?usp=drive_link" class="project-card">
+          <img src="poster.jpg" alt="Poster Design">
+          <h3>Poster</h3>
+        </a>
+
+        <a href="https://brewhavenorder.my.canva.site/brew-haven" class="project-card">
+          <img src="digital.jpg" alt="Digital Marketing Project">
+          <h3>Digital Marketing</h3>
+        </a>
+
+        <a href="https://drive.google.com/file/d/1b5yy0LQperZI_2cyGaXTv2edSqIF76l3/view?usp=drive_link" class="project-card">
+          <img src="magazine.jpg" alt="Magazine Design">
+          <h3>Magazine</h3>
+        </a>
+
+        <a href="https://drive.google.com/file/d/1Z-sljshoyAjuZlD_l_KFZUerG-Kjipb3/view?usp=drive_link" class="project-card">
+          <img src="Flyerr.jpg" alt="Flyer">
+          <h3>Flyer</h3>
+        </a>
+
+        <a href="https://drive.google.com/file/d/1cZ_mZXm9OB5rz68UkGtDMLucYZv91xJc/view?usp=drive_link" class="project-card">
+          <img src="brandd.jpg" alt="Branding">
+          <h3>Branding</h3>
+        </a>
+
+        <a href="https://drive.google.com/file/d/1xtkGspf9KOLcylM1OB-8JE5mzN1w0ohL/view?usp=drive_link" class="project-card">
+          <img src="logo.jpg" alt="Logo">
+          <h3>Logo</h3>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="contact-container">
+        <div class="contact-left reveal-on-scroll">
+          <h2 class="contact-title">CONTACT ME</h2>
+          <p class="contact-sub">Let’s connect. Feel free to reach out!</p>
+          <div class="contact-socials">
+            <a href="https://www.facebook.com/tshiro.00" target="_blank" rel="noopener noreferrer"><img src="fb.png" class="icon" alt="Facebook"></a>
+            <a href="https://www.instagram.com/toshiro.jsh/" target="_blank" rel="noopener noreferrer"><img src="ig.png" class="icon" alt="Instagram"></a>
+          </div>
+        </div>
+
+        <div class="contact-form reveal-on-scroll">
+          <form id="contactForm">
+            <input type="text" placeholder="Full Name" required aria-label="Full name">
+            <input type="email" placeholder="Email Address" required aria-label="Email address">
+            <textarea placeholder="Your Message" required aria-label="Message"></textarea>
+            <button type="submit" class="send-btn">Submit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Josh Micheal Cea — CEEL 201 FINAL PROJECT</p>
+    </footer>
+  </main>
+
+  <script>
+    // small helpers
+    const qs = s => document.querySelector(s);
+    const qsa = s => document.querySelectorAll(s);
+
+    // scroll to about
+    qs('.scroll-down').addEventListener('click', ()=>qs('#about').scrollIntoView({behavior:'smooth'}));
+
+    // ripple effect for buttons
+    function addRipple(e){
+      const btn = e.currentTarget;
+      const ripple = document.createElement('span');
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.className = 'ripple';
+      ripple.style.width = ripple.style.height = size + 'px';
+      ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+      ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+      btn.appendChild(ripple);
+      setTimeout(()=>ripple.remove(), 650);
+    }
+    qsa('.btn-resume, .send-btn').forEach(b=>b.addEventListener('click', addRipple));
+
+    // IntersectionObserver for reveal on scroll + stagger
+        const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+            if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            } else {
+            entry.target.classList.remove('visible');
+            }
+        });
+        },{threshold:0.12});
+
+        const staggerObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      el.classList.add('visible');
+
+      const children = Array.from(el.children);
+      children.forEach((ch, i)=>{ 
+        ch.style.transitionDelay = (i * 80) + 'ms'; 
+      });
+
+    } else {
+      entry.target.classList.remove('visible');
+    }
+  });
+},{threshold:0.12});
+
+
+
+    qsa('.reveal-on-scroll, .stagger, .about-card, .skills-box, .projects-grid, .hero-small, .hero-sub').forEach(el=>io.observe(el));
+
+    // animate circles (conic) progressively when skills visible
+    const skillsSection = qs('#skills');
+if(skillsSection){
+  const circleObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        qsa('.circle').forEach((c, i)=>{
+          const target = parseInt(c.getAttribute('data-percent'),10) || 0;
+          let current=0;
+          const dur = 900 + i*120; 
+          const start = performance.now();
+          function step(ts){
+            const t = Math.min(1,(ts-start)/dur);
+            current = Math.round(t*target);
+            c.style.setProperty('--percent', current);
+            if(t<1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      } else {
+        qsa('.circle').forEach(c=>{
+          c.style.setProperty('--percent', 0);
+        });
+      }
+    });
+  },{threshold:0.15});
+  circleObserver.observe(skillsSection);
+}
+
+    // contact form simple client-side handler
+    const form = qs('#contactForm');
+    if(form){
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        // simple friendly micro-interaction
+        const btn = form.querySelector('.send-btn');
+        btn.disabled = true; btn.textContent = 'Sending...';
+        setTimeout(()=>{ btn.textContent = 'Sent ✔'; btn.style.transform = 'translateY(-3px)'; }, 700);
+      });
+    }
+
+    // keyboard accessibility: allow Enter on resume link to ripple as well
+    qs('.btn-resume').addEventListener('keydown', e=>{ if(e.key==='Enter') addRipple(e); });
+
+  </script>
+</body>
+</html>
